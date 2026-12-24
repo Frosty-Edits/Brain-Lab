@@ -1,41 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brain Lab</title>
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
-</head>
-<body>
-    <header>
-        <h1>Brain Lab</h1>
-        <p>Quick psychology tests you can run in your browser.</p>
-    </header>
+  </head>
+  <body>
+    <h1>Brain Lab</h1>
+    <p>Quick psychology tests you can run in your browser.</p>
 
-    <main>
-        <section id="home">
-            <h2> Pick a test</h2>
-            <button data-test="reaction">Reaction time</button>
-        </section>
+    <!-- Home page -->
+    <div id="home">
+      <h2>Pick a test</h2>
+      <button class="test-button" onclick="showPage('reaction')">Reaction time</button>
+    </div>
 
-        <section id="reaction" hidden>
-          <h2>Reaction time</h2>
-          <p>Click the box to start. Wait for green, then click as fast as you can.</p>
-          <div id="reaction-box">Click to start</div>
-          <p id="reaction-result"></p>
-          <button data-test="home">Back</button>
-        </section>
-    </main>
-</body>
-</html>
-
-
-
-
-
-
-
-
-
+    <!-- Reaction time -->
+    <div id="reaction" style="display: none">
+      <h2>Reaction time</h2>
+      <p>Click the box to start. Wait for green, then click as fast as you can. You get 5 tries.</p>
+      <div id="reaction-box" class="big-box" onclick="reactionClick()">Click to start</div>
+      <p id="reaction-result"></p>
+      <button onclick="showPage('home')">Back</button>
+    </div>
+  </body>
 </html>
