@@ -6,6 +6,7 @@ function showPage(name) {
   document.getElementById("reaction").style.display = "none";
   document.getElementById("stroop").style.display = "none";
   document.getElementById("digits").style.display = "none";
+  document.getElementById("words").style.display = "none";
   document.getElementById(name).style.display = "block";
 }
 
@@ -218,4 +219,77 @@ function checkDigits() {
     document.getElementById("digit-start").style.display = "inline-block";
     document.getElementById("digit-start").innerText = "Try again";
   }
+}
+
+
+// word recall test
+let wordBank = [
+  "apple", "river", "chair", "cloud", "guitar", "pencil",
+  "window", "tiger", "mirror", "jacket", "planet", "bridge",
+  "coffee", "island", "candle", "rocket", "forest", "pillow",
+  "camera", "garden", "silver", "bottle", "castle", "shadow"
+];
+
+let shownWords = [];
+let wordCountdown;
+let wordTimeLeft = 15;
+
+function startWords() {
+  clearInterval(wordCountdown);
+  shownWords = [];
+
+  // pick 8 random words without repeats
+  while (shownWords.length < 8) {
+    let idx = Math.floor(Math.random() * wordBank.length);
+    let w = wordBank[idx];
+    if (shownWords.indexOf(w) == -1) {
+      shownWords.push(w);
+    }
+  }
+  // console.log(shownWords);
+
+  document.getElementById("word-result").innerText = "";
+  document.getElementById("word-input").value = "";
+  document.getElementById("word-input-area").style.display = "none";
+  document.getElementById("word-start").style.display = "none";
+
+  let box = document.getElementById("word-box");
+  box.innerText = shownWords.join("   ");
+
+  wordTimeLeft = 15;
+  document.getElementById("word-timer").innerText = "Time left: " + wordTimeLeft + "s";
+  wordCountdown = setInterval(tickWords, 1000);
+}
+
+function tickWords() {
+  wordTimeLeft = wordTimeLeft - 1;
+  if (wordTimeLeft > 0) {
+    document.getElementById("word-timer").innerText = "Time left: " + wordTimeLeft + "s";
+  } else {
+    clearInterval(wordCountdown);
+    document.getElementById("word-timer").innerText = "";
+    document.getElementById("word-box").innerText = "Type the words you remember!";
+    document.getElementById("word-input-area").style.display = "block";
+    document.getElementById("word-input").focus();
+  }
+}
+
+function checkWords() {
+  let raw = document.getElementById("word-input").value.toLowerCase();
+  let cleaned = raw.replaceAll(",", " ").replaceAll("\n", " ");
+  let parts = cleaned.split(" ");
+
+  let got = [];
+  for (let i = 0; i < parts.length; i++) {
+    let p = parts[i].trim();
+    if (p != "" && shownWords.indexOf(p) != -1 && got.indexOf(p) == -1) {
+      got.push(p);
+    }
+  }
+
+  document.getElementById("word-input-area").style.display = "none";
+  document.getElementById("word-box").innerText = got.length + " / 8 remembered";
+  document.getElementById("word-result").innerText = "The words were: " + shownWords.join(", ");
+  document.getElementById("word-start").style.display = "inline-block";
+  document.getElementById("word-start").innerText = "Try again";
 }
