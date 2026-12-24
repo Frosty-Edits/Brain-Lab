@@ -16,6 +16,7 @@
       <h2>Pick a test</h2>
       <button class="test-button" onclick="showPage('reaction')">Reaction time</button>
       <button class="test-button" onclick="showPage('stroop')">Stroop test</button>
+      <button class="test-button" onclick="showPage('digits')">Digit span</button>
     </div>
 
     <!-- Reaction time -->
@@ -40,6 +41,20 @@
         <button class="color-btn" onclick="pickColor('yellow')">Yellow</button>
       </div>
       <p id="stroop-result"></p>
+      <button onclick="showPage('home')">Back</button>
+    </div>
+
+    <!-- digit span -->
+    <div id="digits" style="display: none">
+      <h2>Digit span</h2>
+      <p>Remember the numbers that flash on screen, then type them back. Starts at 3 digits.</p>
+      <div id="digit-box" class="big-box">Press start</div>
+      <button id="digit-start" onclick="startDigits()">Start</button>
+      <div id="digit-input-area" style="display: none">
+        <input type="text" id="digit-input" placeholder="type numbers here">
+        <button onclick="checkDigits()">Check</button>
+      </div>
+      <p id="digit-result"></p>
       <button onclick="showPage('home')">Back</button>
     </div>
   </body>

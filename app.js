@@ -5,6 +5,7 @@ function showPage(name) {
   document.getElementById("home").style.display = "none";
   document.getElementById("reaction").style.display = "none";
   document.getElementById("stroop").style.display = "none";
+  document.getElementById("digits").style.display = "none";
   document.getElementById(name).style.display = "block";
 }
 
@@ -148,5 +149,73 @@ function pickColor(choice) {
     let sameAvg = average(sameTimes);
     let diffAvg = average(diffTimes);
     document.getElementById("stroop-result").innerText = "Score: " + stroopRight + "/10 | matching avg: " + sameAvg + " ms | mismatch avg: " + diffAvg + " ms";
+  }
+}
+
+
+// digit span memory test
+let digitLevel = 3;
+let currentDigits = "";
+let digitTimer;
+let bestDigits = 0;
+
+function startDigits() {
+  digitLevel = 3;
+  bestDigits = 0;
+  document.getElementById("digit-result").innerText = "";
+  document.getElementById("digit-start").style.display = "none";
+  nextDigitRound();
+}
+
+function nextDigitRound() {
+  clearTimeout(digitTimer);
+  document.getElementById("digit-input-area").style.display = "none";
+  document.getElementById("digit-input").value = "";
+
+  // make random string of numbers
+  currentDigits = "";
+  for (let i = 0; i < digitLevel; i++) {
+    let n = Math.floor(Math.random() * 10);
+    currentDigits = currentDigits + n;
+  }
+  // console.log("digits:", currentDigits);
+
+  let box = document.getElementById("digit-box");
+  box.innerText = currentDigits;
+
+  // give a bit more time when its longer
+  let showTime = 1200 + digitLevel * 350;
+  digitTimer = setTimeout(hideDigits, showTime);
+}
+
+function hideDigits() {
+  let box = document.getElementById("digit-box");
+  box.innerText = "???";
+  document.getElementById("digit-input-area").style.display = "block";
+  document.getElementById("digit-input").focus();
+}
+
+function checkDigits() {
+  let guess = document.getElementById("digit-input").value.trim();
+  let res = document.getElementById("digit-result");
+  let box = document.getElementById("digit-box");
+
+  if (guess == currentDigits) {
+    bestDigits = digitLevel;
+    digitLevel = digitLevel + 1;
+    res.innerText = "Correct! Next up: " + digitLevel + " digits";
+    box.innerText = "Nice!";
+    document.getElementById("digit-input-area").style.display = "none";
+    digitTimer = setTimeout(nextDigitRound, 1000);
+  } else {
+    document.getElementById("digit-input-area").style.display = "none";
+    box.innerText = "Game over";
+    if (bestDigits == 0) {
+      res.innerText = "Wrong, it was " + currentDigits + ". Try again!";
+    } else {
+      res.innerText = "Wrong, it was " + currentDigits + ". Best span: " + bestDigits + " digits";
+    }
+    document.getElementById("digit-start").style.display = "inline-block";
+    document.getElementById("digit-start").innerText = "Try again";
   }
 }
