@@ -10,6 +10,27 @@ function showPage(name) {
   document.getElementById("results").style.display = "none";
   document.getElementById(name).style.display = "block";
 
+  // stop any running timers if we go back home
+  if (name == "home") {
+    clearTimeout(reactionTimer);
+    clearTimeout(digitTimer);
+    clearInterval(wordCountdown);
+
+    reactionState = "idle";
+    let rBox = document.getElementById("reaction-box");
+    rBox.style.backgroundColor = "#333";
+    rBox.innerText = "Click to start";
+
+    document.getElementById("digit-box").innerText = "Press start";
+    document.getElementById("digit-start").style.display = "inline-block";
+    document.getElementById("digit-input-area").style.display = "none";
+
+    document.getElementById("word-box").innerText = "Press start";
+    document.getElementById("word-start").style.display = "inline-block";
+    document.getElementById("word-input-area").style.display = "none";
+    document.getElementById("word-timer").innerText = "";
+  }
+
   if (name == "results") {
     showResults();
   }
@@ -205,6 +226,10 @@ function hideDigits() {
 
 function checkDigits() {
   let guess = document.getElementById("digit-input").value.trim();
+  if (guess == "") {
+    return;
+  }
+
   let res = document.getElementById("digit-result");
   let box = document.getElementById("digit-box");
 
@@ -351,3 +376,10 @@ function clearResults() {
   localStorage.removeItem("brainlab_results");
   showResults();
 }
+
+// let enter key submit digit span
+document.getElementById("digit-input").addEventListener("keydown", function(e) {
+  if (e.key == "Enter") {
+    checkDigits();
+  }
+});
