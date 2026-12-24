@@ -7,7 +7,12 @@ function showPage(name) {
   document.getElementById("stroop").style.display = "none";
   document.getElementById("digits").style.display = "none";
   document.getElementById("words").style.display = "none";
+  document.getElementById("results").style.display = "none";
   document.getElementById(name).style.display = "block";
+
+  if (name == "results") {
+    showResults();
+  }
 }
 
 // Work out the average of a list of numbers
@@ -60,6 +65,7 @@ function reactionClick() {
       let avg = average(reactionTimes);
       box.innerText = "Done! Click to start again";
       result.innerText = "Your times: " + reactionTimes.join(", ") + " ms. Average: " + avg + " ms";
+      saveResult("Reaction time", avg + " ms avg");
       reactionTimes = [];
     }
   }
@@ -150,6 +156,7 @@ function pickColor(choice) {
     let sameAvg = average(sameTimes);
     let diffAvg = average(diffTimes);
     document.getElementById("stroop-result").innerText = "Score: " + stroopRight + "/10 | matching avg: " + sameAvg + " ms | mismatch avg: " + diffAvg + " ms";
+    saveResult("Stroop test", stroopRight + "/10 (same: " + sameAvg + "ms, diff: " + diffAvg + "ms)");
   }
 }
 
@@ -216,6 +223,7 @@ function checkDigits() {
     } else {
       res.innerText = "Wrong, it was " + currentDigits + ". Best span: " + bestDigits + " digits";
     }
+    saveResult("Digit span", bestDigits + " digits");
     document.getElementById("digit-start").style.display = "inline-block";
     document.getElementById("digit-start").innerText = "Try again";
   }
@@ -290,6 +298,56 @@ function checkWords() {
   document.getElementById("word-input-area").style.display = "none";
   document.getElementById("word-box").innerText = got.length + " / 8 remembered";
   document.getElementById("word-result").innerText = "The words were: " + shownWords.join(", ");
+  saveResult("Word recall", got.length + "/8 words");
   document.getElementById("word-start").style.display = "inline-block";
   document.getElementById("word-start").innerText = "Try again";
+}
+
+
+// saving results with localStorage
+function getSavedResults() {
+  let raw = localStorage.getItem("brainlab_results");
+  if (!raw) {
+    return [];
+  }
+  return JSON.parse(raw);
+}
+
+function saveResult(testName, scoreText) {
+  let list = getSavedResults();
+  let now = new Date();
+  let item = {
+    test: testName,
+    score: scoreText,
+    date: now.toLocaleDateString() + " " + now.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})
+  };
+  list.push(item);
+  localStorage.setItem("brainlab_results", JSON.stringify(list));
+  // console.log("saved:", item);
+}
+
+function showResults() {
+  let box = document.getElementById("results-list");
+  let list = getSavedResults();
+
+  if (list.length == 0) {
+    box.innerHTML = "<p>No results saved yet. Go try a test!</p>";
+    return;
+  }
+
+  // show newest on top
+  let html = "";
+  for (let i = list.length - 1; i >= 0; i--) {
+    let r = list[i];
+    html = html + "<div class='result-item'>";
+    html = html + "<strong>" + r.test + "</strong> - " + r.score;
+    html = html + "<div class='result-date'>" + r.date + "</div>";
+    html = html + "</div>";
+  }
+  box.innerHTML = html;
+}
+
+function clearResults() {
+  localStorage.removeItem("brainlab_results");
+  showResults();
 }

@@ -18,6 +18,7 @@
       <button class="test-button" onclick="showPage('stroop')">Stroop test</button>
       <button class="test-button" onclick="showPage('digits')">Digit span</button>
       <button class="test-button" onclick="showPage('words')">Word recall</button>
+      <button class="test-button results-btn" onclick="showPage('results')">My results</button>
     </div>
 
     <!-- Reaction time -->
@@ -72,6 +73,14 @@
         <button onclick="checkWords()">Check</button>
       </div>
       <p id="word-result"></p>
+      <button onclick="showPage('home')">Back</button>
+    </div>
+
+    <!-- saved results -->
+    <div id="results" style="display: none">
+      <h2>My results</h2>
+      <div id="results-list"></div>
+      <button class="clear-btn" onclick="clearResults()">Clear history</button>
       <button onclick="showPage('home')">Back</button>
     </div>
   </body>

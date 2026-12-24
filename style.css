@@ -94,3 +94,33 @@ textarea {
   width: 100%;
   box-sizing: border-box;
 }
+
+.results-btn {
+  background-color: #333;
+  margin-top: 22px;
+}
+
+.results-btn:hover {
+  background-color: #4a4a4a;
+}
+
+.result-item {
+  background-color: #222;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.result-date {
+  font-size: 0.85rem;
+  color: #999;
+  margin-top: 4px;
+}
+
+.clear-btn {
+  background-color: #444;
+}
+
+.clear-btn:hover {
+  background-color: #b8324a;
+}
