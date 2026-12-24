@@ -124,3 +124,11 @@ textarea {
 .clear-btn:hover {
   background-color: #b8324a;
 }
+
+.export-btn {
+  background-color: #2e8b57;
+}
+
+.export-btn:hover {
+  background-color: #3aa76d;
+}

@@ -383,3 +383,26 @@ document.getElementById("digit-input").addEventListener("keydown", function(e) {
     checkDigits();
   }
 });
+
+// export results as csv file (looked up how blob downloads work)
+function exportCSV() {
+  let list = getSavedResults();
+  if (list.length == 0) {
+    alert("No results to download yet!");
+    return;
+  }
+
+  let csv = "Test,Score,Date\n";
+  for (let i = 0; i < list.length; i++) {
+    let r = list[i];
+    csv = csv + '"' + r.test + '","' + r.score + '","' + r.date + '"\n';
+  }
+
+  let blob = new Blob([csv], { type: "text/csv" });
+  let url = URL.createObjectURL(blob);
+  let a = document.createElement("a");
+  a.href = url;
+  a.download = "brainlab-results.csv";
+  a.click();
+  URL.revokeObjectURL(url);
+}
