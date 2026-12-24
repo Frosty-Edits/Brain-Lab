@@ -15,6 +15,7 @@
     <div id="home">
       <h2>Pick a test</h2>
       <button class="test-button" onclick="showPage('reaction')">Reaction time</button>
+      <button class="test-button" onclick="showPage('stroop')">Stroop test</button>
     </div>
 
     <!-- Reaction time -->
@@ -23,6 +24,22 @@
       <p>Click the box to start. Wait for green, then click as fast as you can. You get 5 tries.</p>
       <div id="reaction-box" class="big-box" onclick="reactionClick()">Click to start</div>
       <p id="reaction-result"></p>
+      <button onclick="showPage('home')">Back</button>
+    </div>
+
+    <!-- stroop test -->
+    <div id="stroop" style="display: none">
+      <h2>Stroop test</h2>
+      <p>Click the COLOR of the word, not what the word says. 10 rounds.</p>
+      <div id="stroop-word" class="big-box">Press start</div>
+      <button id="stroop-start" onclick="startStroop()">Start</button>
+      <div id="stroop-btns" style="display: none">
+        <button class="color-btn" onclick="pickColor('red')">Red</button>
+        <button class="color-btn" onclick="pickColor('blue')">Blue</button>
+        <button class="color-btn" onclick="pickColor('green')">Green</button>
+        <button class="color-btn" onclick="pickColor('yellow')">Yellow</button>
+      </div>
+      <p id="stroop-result"></p>
       <button onclick="showPage('home')">Back</button>
     </div>
   </body>

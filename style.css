@@ -46,3 +46,17 @@ button:hover {
   border-radius: 12px;
   margin: 15px 0;
 }
+
+#stroop-word {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.color-btn {
+  background-color: #444;
+  min-width: 90px;
+}
+
+.color-btn:hover {
+  background-color: #666;
+}

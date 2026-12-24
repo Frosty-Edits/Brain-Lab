@@ -4,6 +4,7 @@
 function showPage(name) {
   document.getElementById("home").style.display = "none";
   document.getElementById("reaction").style.display = "none";
+  document.getElementById("stroop").style.display = "none";
   document.getElementById(name).style.display = "block";
 }
 
@@ -68,4 +69,84 @@ function turnGreen() {
   box.style.backgroundColor = "seagreen";
   box.innerText = "CLICK!";
   reactionStart = Date.now();
+}
+
+
+// stroop test stuff
+let stroopColors = ["red", "blue", "green", "yellow"];
+let colorHex = {
+  red: "#ff4d4d",
+  blue: "#4da6ff",
+  green: "#4dff88",
+  yellow: "#ffe04d"
+};
+
+let stroopRound = 0;
+let stroopRight = 0;
+let currentWord = "";
+let currentColor = "";
+let stroopStart = 0;
+let sameTimes = [];
+let diffTimes = [];
+
+function startStroop() {
+  stroopRound = 0;
+  stroopRight = 0;
+  sameTimes = [];
+  diffTimes = [];
+
+  document.getElementById("stroop-result").innerText = "";
+  document.getElementById("stroop-btns").style.display = "block";
+  document.getElementById("stroop-start").style.display = "none";
+  nextStroop();
+}
+
+function nextStroop() {
+  let w = stroopColors[Math.floor(Math.random() * 4)];
+  let c = stroopColors[Math.floor(Math.random() * 4)];
+
+  // make matching happen a bit more so we get both
+  if (Math.random() < 0.35) {
+    c = w;
+  }
+
+  currentWord = w;
+  currentColor = c;
+  // console.log(w, c);
+
+  let box = document.getElementById("stroop-word");
+  box.innerText = w.toUpperCase();
+  box.style.color = colorHex[c];
+  stroopStart = Date.now();
+}
+
+function pickColor(choice) {
+  let t = Date.now() - stroopStart;
+
+  if (choice == currentColor) {
+    stroopRight = stroopRight + 1;
+    if (currentWord == currentColor) {
+      sameTimes.push(t);
+    } else {
+      diffTimes.push(t);
+    }
+  }
+
+  stroopRound = stroopRound + 1;
+
+  if (stroopRound < 10) {
+    document.getElementById("stroop-result").innerText = "Round " + stroopRound + " / 10";
+    nextStroop();
+  } else {
+    let box = document.getElementById("stroop-word");
+    box.innerText = "Done!";
+    box.style.color = "#eee";
+    document.getElementById("stroop-btns").style.display = "none";
+    document.getElementById("stroop-start").style.display = "inline-block";
+    document.getElementById("stroop-start").innerText = "Try again";
+
+    let sameAvg = average(sameTimes);
+    let diffAvg = average(diffTimes);
+    document.getElementById("stroop-result").innerText = "Score: " + stroopRight + "/10 | matching avg: " + sameAvg + " ms | mismatch avg: " + diffAvg + " ms";
+  }
 }
