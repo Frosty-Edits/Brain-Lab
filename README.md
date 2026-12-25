@@ -2,7 +2,7 @@
 
 A small set of quick psychology tests you can run right in your browser. Built with plain HTML, CSS, and JavaScript.
 
-**Try it live:** https://dhwaneet2319.github.io/brain-lab/
+**Try it live:** https://frosty-edits.github.io/Brain-Lab/
 
 ## Tests included
 - **Reaction time** - wait for the box to turn green and click as fast as you can (5 tries, shows your average in ms)
