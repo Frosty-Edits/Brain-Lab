@@ -15,4 +15,4 @@ A small set of quick psychology tests you can run right in your browser. Built w
 - **Download CSV** exports your saved history as a `.csv` file
 
 ## Run locally
-No install needed—just download/clone the repo and open `index.html` in any browser.
+No install needed just download/clone the repo and open `index.html` in any browser.
